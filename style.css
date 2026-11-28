@@ -1,0 +1,108 @@
+nav {
+    background-color: #022e1b;
+    padding: 0;
+    text-align: center;
+}
+  nav a {
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+display: inline-block;
+   color: white;
+    padding: 15px 25px;
+font-size: 18px;
+ text-decoration: none;
+  }
+
+  nav a:hover {
+    background-color: #2d9f6e;
+}
+h2{
+   
+  color:rgb(0, 37, 37);
+font-family: Verdana, Geneva, Tahoma, sans-serif;
+ text-align: center;
+   margin-top: 0px;
+ margin-bottom: 20px;
+}
+
+.register-page {
+    background-color: rgb(181, 234, 228);
+        margin: 0;
+     padding: 0;
+    display: flex;
+ flex-direction: column;
+     justify-content: center;
+      align-items: center;
+     min-height: 100vh;
+}
+
+.register-block {
+      background-color: rgb(255, 255, 255);
+     width: 600px;
+    padding: 30px;
+     border-radius: 10px;
+     display: flex;
+ justify-content: center;
+}
+span{
+font-size: x-large;
+    color:rgb(0, 25, 46)
+}
+
+input {
+width: 300px;
+ height: 30px;
+font-size: 20px;
+    margin-left: 20px;
+margin-top: 10px;
+}
+.profile-block {
+ background-color: rgb(207, 238, 255);
+    width: 550px;
+margin: 20px auto;
+ padding: 30px;
+  border-radius: 10px;
+ text-align: center;
+}
+
+.profile-img {
+   border-radius: 2%;
+     border: 2px solid #8b96cb;
+    margin-bottom: 20px;
+  object-fit: cover;
+display: block;
+margin-left: auto;
+ margin-right: auto;
+ }
+
+ .update-btn {
+    background-color: #27669a;
+ color: white;
+ border: none;
+   height: 42px;
+margin-top: 20px;
+cursor: pointer;
+ border-radius: 5px;
+}
+.update-btn:hover {
+    background-color:#07243d;
+}
+
+.student-table {
+   margin: auto;
+    background-color: white;
+  border-collapse: collapse;
+ width: 90%;
+  text-align: center;
+}
+
+
+.student-table th {
+     background-color: #086274;
+     color: white;
+     padding: 12px;
+ font-size: 20px;
+}
+.student-table td {
+     padding: 10px;
+    font-size: 18px;
+}
