@@ -5,6 +5,7 @@ session_start();
     header("Location: login.php");
     exit();
 }
+$_SESSION['a'] = basename($_SERVER['PHP_SELF']);
 
 include 'db.php';
 $id = $_SESSION['user_id'];

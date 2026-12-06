@@ -26,18 +26,21 @@ if(isset($success)){
           <form action="register.php" method="POST" id="myform">
 
             <div class="mb-3">
-             <label class="form-label">Email</label>
-              <input type="email" name="email" class="form-control" id="email" placeholder= "">
+             <label class="form-label">Email <span id="emailStar" class="text-danger"></span></label>
+              <input type="email" name="email" class="form-control" id="email" placeholder= "Enter your Email">
+             <small id="emailError" class="text-danger" style="font-size: 0.9rem;"></small>
             </div>
 
             <div class="mb-3">
-                    <label class="form-label">Phone</label>
-                <input type="text" name="phone" id="phone" class="form-control" maxlength="11" inputmode="numeric">
+                    <label class="form-label">Phone<span id="phoneStar" class="text-danger"></span></label>
+                <input type="text" name="phone" id="phone" class="form-control" maxlength="11" inputmode="numeric" placeholder= "Enter your Phone">
+            <small id="phoneError" class="text-danger" style="font-size: 0.9rem;"></small>
             </div>
 
              <div class="mb-3">
-               <label class="form-label">Password</label>
-                <input type="password" name="password" class="form-control" id="password">
+               <label class="form-label">Password <span id="passwordStar" class="text-danger"></span></label>
+                <input type="password" name="password" class="form-control" id="password" placeholder= "Enter your Password">
+            <small id="passwordError" class="text-danger" style="font-size: 0.9rem;"></small>
             </div>
 
             <button type="submit" name="submit" class="btn btn-success w-25 d-block mx-auto py-2">
@@ -52,33 +55,48 @@ if(isset($success)){
 </div>
 
 <script>
- document.getElementById("myform").addEventListener("submit", function(event){
-    let email;
-    let phone;
-    let password;
-    email = document.getElementById("email").value;
-   phone = document.getElementById("phone").value;
- password = document.getElementById("password").value;
+document.getElementById("myform").addEventListener("submit", function(event) {
+let email = document.getElementById("email").value;
+  let phone = document.getElementById("phone").value;
+ let password = document.getElementById("password").value;
 
-    if(email == ""){
-        alert("Enter your email!");
-        event.preventDefault();
-    }
-    else if(phone == ""){
-        alert("Enter phone number!");
-        event.preventDefault();
-    }
-    else if (phone.length != 11){
-        alert("Phone no must be 11 digit.");
-        event.preventDefault();
-    }
-    else if(password == ""){
-        alert("Enter your password!");
-        event.preventDefault();
-    }
+if(email.trim() == "") {
+ document.getElementById("emailStar").innerHTML = "*";
+  document.getElementById("emailError").innerHTML = "Email is required.";
+event.preventDefault();
+  }
+else {
+document.getElementById("emailStar").innerHTML = "";
+   document.getElementById("emailError").innerHTML = "";
+ }
 
+ if(phone.trim() == "") {
+document.getElementById("phoneStar").innerHTML = "*";
+ document.getElementById("phoneError").innerHTML = "Phone is required.";
+event.preventDefault();
+}
+ else {
+    document.getElementById("phoneStar").innerHTML = "";
+ document.getElementById("phoneError").innerHTML = "";
+
+    }
+if(password.trim() == "") {
+document.getElementById("passwordStar").innerHTML = "*";
+  document.getElementById("passwordError").innerHTML = "Password is required.";
+event.preventDefault();
+}
+    else {
+ document.getElementById("passwordStar").innerHTML = "";
+ document.getElementById("passwordError").innerHTML = "";
+ }
+
+if(phone.length != 11) {
+document.getElementById("phoneStar").innerHTML = "*";
+document.getElementById("phoneError").innerHTML = "Phone must be 11 digits.";
+event.preventDefault();
+
+    }
 });
-
 </script>
 </body>
 

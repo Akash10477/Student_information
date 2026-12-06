@@ -4,7 +4,7 @@ session_start();
     header("Location: login.php");
     exit();
 }
-
+$_SESSION['a'] = basename($_SERVER['PHP_SELF']);
 include 'db.php';
 
     $sql = "SELECT * FROM users ORDER BY id DESC";

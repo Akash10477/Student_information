@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,20 +30,6 @@
     </nav>
 
 <div class="container mt-2">
-<?php
-if(isset($_SESSION['success'])){
- echo "<div class='alert alert-success text-center'>";
-    echo $_SESSION['success'];
-    echo "</div>";
-
-    unset($_SESSION['success']);
-}
-if(isset($error)){
-            echo "<div class='alert alert-danger text-center'>";
-            echo $error;
-            echo "</div>";
-        }
-?>
  
 <div class="container my-5">
  <div class="row justify-content-center">
@@ -103,26 +88,41 @@ inputmode="numeric" readonly>
 </div>
 <script>
 document.getElementById("editBtn").addEventListener("click", function(){
-  document.querySelectorAll("input").forEach(function(input){
- 
-   input.removeAttribute("readonly");
-        input.removeAttribute("disabled");
- });
+ document.querySelectorAll("input").forEach(function(input){
 
-    document.getElementById("editBtn").style.display = "none";
-document.getElementById("editButtons").style.display = "block";
+input.removeAttribute("readonly");
+  input.removeAttribute("disabled");
+});
+document.getElementById("editBtn").style.display = "none";
+   document.getElementById("editButtons").style.display = "block";
+
 });
 
 document.querySelector("form").addEventListener("submit", function(event){
- let phone = document.querySelector("input[name='phone']").value;
 
- if(phone !=11) {
-        alert("Phone number must be 11 digits.");
-        event.preventDefault();
+    let name = document.querySelector("input[name='name']").value;
+    let email = document.querySelector("input[name='email']").value;
+    let phone = document.querySelector("input[name='phone']").value;
+
+if(name.trim() == "") {
+  alert("Please enter your name.");
+ event.preventDefault();
+   return;
+  }
+ if(email.trim() == "") {
+     alert("Please enter your email.");
+  event.preventDefault();
+return;}
+
+if(phone.length != 11) {
+     alert("Phone number must be 11 digits.");
+   event.preventDefault();
+  return;
     }
 });
-   document.getElementById("cancelBtn").addEventListener("click", function(){
-     location.reload();
+
+document.getElementById("cancelBtn").addEventListener("click", function(){
+location.reload();
 });
 
 </script>
