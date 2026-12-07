@@ -89,7 +89,8 @@ if(isset($_SESSION['success'])) {
     <div class="mb-3">
 <label class="form-label">Profile Image</label>
       <img id="preview" src="" width="50" height="50" class="mb-1 rounded">
-        <input type="file" class="form-control" id="editImage" name="image">
+        <input type="file" class="form-control" id="editImage" name="image" accept=".jpg,.jpeg">
+        <small id="imageError" class="text-danger"></small>
     </div>
 </form>
 
@@ -221,11 +222,11 @@ document.getElementById("updateBtn").addEventListener("click", function() {
 if(phone.trim() == "") {
       document.getElementById("phoneError").innerHTML = "Phone is required.";
         valid = false; }
-    else if(phone.length !=11) {
+   else if(phone.length !=11) {
         document.getElementById("phoneError").innerHTML = "Phone must be exactly 11 digits.";
         valid = false;
     }
-    else {
+else {
         document.getElementById("phoneError").innerHTML = "";
     }
 
@@ -267,7 +268,6 @@ bootstrap.Modal.getOrCreateInstance(document.getElementById("editModal")).hide()
   else {
       showMessage("Student Updated Successfully!"); }
 }
-
 else {
       alert("Operation Failed!");
         }
@@ -275,8 +275,18 @@ else {
 });
 
 document.getElementById("editImage").addEventListener("change", function() {
-    let img = this.files[0];
-if(img != undefined) {
+ let img = this.files[0];
+   let error = document.getElementById("imageError");
+       error.innerHTML = "";
+ if(img != undefined) {
+   let pic = img.name.split(".").pop().toLowerCase();
+
+  if(pic != "jpg" && pic != "jpeg") {
+     error.innerHTML = "Only JPG and JPEG images are allowed.";
+     this.value = "";
+           return;
+        }
+
         document.getElementById("preview").src = URL.createObjectURL(img);
     }
 });

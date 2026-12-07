@@ -67,7 +67,7 @@ inputmode="numeric" disabled>
 
         <div class="mb-4 text-start">
             <label class="form-label fw-semibold">Profile Image</label>
-               <input type="file" name="image" class="form-control rounded-3" accept="image/*" disabled>
+               <input type="file" name="image" class="form-control rounded-3" accept=".jpg,.jpeg"  disabled>
         </div>
 
 <button type="button" id="editBtn" class="btn btn-primary w-50">Edit Profile</button>
