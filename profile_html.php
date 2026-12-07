@@ -50,19 +50,19 @@
 <form action="profile.php" method="POST" enctype="multipart/form-data">
         <div class="mb-3 text-start">
             <label class="form-label fw-semibold">Name </label>
-        <input type="text" name="name" value="<?php echo $x['name']; ?>" class="form-control rounded-3" placeholder="Enter your name" readonly>
+        <input type="text" name="name" value="<?php echo $x['name']; ?>" class="form-control rounded-3" placeholder="Enter your name" disabled>
       </div>
 
        <div class="mb-3 text-start">
              <label class="form-label fw-semibold"> Email </label>
 
-        <input type="email" name="email" value="<?php echo $x['email']; ?>" class="form-control rounded-3" readonly>
+        <input type="email" name="email" value="<?php echo $x['email']; ?>" class="form-control rounded-3" disabled>
         </div>
 
         <div class="mb-3 text-start">
             <label class="form-label fw-semibold">Phone</label>
            <input type="text" name="phone" value="<?php echo $x['phone']; ?>" class="form-control rounded-3" maxlength="11"
-inputmode="numeric" readonly>
+inputmode="numeric" disabled>
         </div>
 
         <div class="mb-4 text-start">

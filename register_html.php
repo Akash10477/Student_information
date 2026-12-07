@@ -15,30 +15,34 @@
        <h3>Registration Here!</h3>
     </div>
 <?php
+if(isset($errorpass)){
+    echo "<div class='alert alert-danger'>$errorpass</div>";
+}
+
 if(isset($error)){
-    echo "<div class='alert alert-danger'>$error</div>";
+    echo "<div class='alert alert-danger' id='error'>$error</div>";
 }
 if(isset($success)){
-    echo "<div class='alert alert-success'>$success</div>";
+    echo "<div class='alert alert-success' id='success'>$success</div>";
 }
 ?>
         <div class="card-body">
           <form action="register.php" method="POST" id="myform">
 
             <div class="mb-3">
-             <label class="form-label">Email <span id="emailStar" class="text-danger"></span></label>
+             <label class="form-label">Email <span class="text-danger">*</span></label>
               <input type="email" name="email" class="form-control" id="email" placeholder= "Enter your Email">
              <small id="emailError" class="text-danger" style="font-size: 0.9rem;"></small>
             </div>
 
             <div class="mb-3">
-                    <label class="form-label">Phone<span id="phoneStar" class="text-danger"></span></label>
+                    <label class="form-label">Phone<span class="text-danger">*</span></label>
                 <input type="text" name="phone" id="phone" class="form-control" maxlength="11" inputmode="numeric" placeholder= "Enter your Phone">
             <small id="phoneError" class="text-danger" style="font-size: 0.9rem;"></small>
             </div>
 
              <div class="mb-3">
-               <label class="form-label">Password <span id="passwordStar" class="text-danger"></span></label>
+               <label class="form-label">Password <span class="text-danger">*</span></label>
                 <input type="password" name="password" class="form-control" id="password" placeholder= "Enter your Password">
             <small id="passwordError" class="text-danger" style="font-size: 0.9rem;"></small>
             </div>
@@ -61,42 +65,48 @@ let email = document.getElementById("email").value;
  let password = document.getElementById("password").value;
 
 if(email.trim() == "") {
- document.getElementById("emailStar").innerHTML = "*";
   document.getElementById("emailError").innerHTML = "Email is required.";
 event.preventDefault();
   }
 else {
-document.getElementById("emailStar").innerHTML = "";
    document.getElementById("emailError").innerHTML = "";
  }
 
  if(phone.trim() == "") {
-document.getElementById("phoneStar").innerHTML = "*";
  document.getElementById("phoneError").innerHTML = "Phone is required.";
 event.preventDefault();
 }
  else {
-    document.getElementById("phoneStar").innerHTML = "";
+
  document.getElementById("phoneError").innerHTML = "";
 
     }
 if(password.trim() == "") {
-document.getElementById("passwordStar").innerHTML = "*";
   document.getElementById("passwordError").innerHTML = "Password is required.";
 event.preventDefault();
 }
     else {
- document.getElementById("passwordStar").innerHTML = "";
  document.getElementById("passwordError").innerHTML = "";
  }
 
 if(phone.length != 11) {
-document.getElementById("phoneStar").innerHTML = "*";
 document.getElementById("phoneError").innerHTML = "Phone must be 11 digits.";
 event.preventDefault();
 
     }
 });
+setTimeout(function() {
+let success = document.getElementById("success");
+let error = document.getElementById("error");
+if(success != null) {
+        success.remove();
+    }
+
+    if(error != null) {
+        error.remove();
+    }
+
+}, 3000);
 </script>
 </body>
 

@@ -49,10 +49,8 @@ if($extension == "jpg" || $extension == "jpeg"){
 
             $sql = "UPDATE users SET name='$name', email='$email',
                     phone='$phone', image='$image' WHERE id=$id";
-
-            mysqli_query($conn, $sql);
-
-            $_SESSION['success'] = "Profile Updated Successfully!";
+  mysqli_query($conn, $sql);
+  //$_SESSION['success'] = "Profile Updated Successfully!";
 
             header("Location: profile.php");
             exit();

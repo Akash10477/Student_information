@@ -29,11 +29,13 @@ if(isset($_SESSION['success'])) {
 }
 ?>
 
+<div id="messageBox"></div>
+
     <div class="container mt-3">
    <h2 class="text-center mb-4">Student List</h2>
     <div class="text-end mb-3">
         <button class="btn btn-success" onclick="createStudent()"
-        data-bs-toggle="modal" data-bs-target="#editModal"> + Create Student</button>
+        data-bs-toggle="modal" data-bs-target="#editModal"> + Create</button>
     </div>
     <div class="card-body">
      <table class="table table-bordered table-hover text-center align-middle">
@@ -61,32 +63,39 @@ if(isset($_SESSION['success'])) {
           </button>
        </div>
      <div class="modal-body">
-     <form>
-        <input type="hidden" id="editId" name="id">
-     <div class="mb-3">
-        <label class="form-label">Name</label>
-        <input type="text" class="form-control" id="editName" name="name">
-     </div>
-     <div class="mb-3">
-        <label class="form-label">Email</label>
-        <input type="email" class="form-control" id="editEmail" name="email">
-      </div>
+     
+<form>
+    <input type="hidden" id="editId" name="id">
+    <div class="mb-3">
+     <label class="form-label">Name <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="editName" name="name" placeholder="Enter your Name">
+       <small id="nameError" class="text-danger"></small>
+    </div>
 
-     <div class="mb-3">
-        <label class="form-label">Phone</label>
-         <input type="text" class="form-control" id="editPhone" name="phone" maxlength="11"
-       inputmode="numeric">
-     </div>
-     <div class="mb-3">
-    <label class="form-label">Profile Image</label>
-    <img id="preview" src="" width="50" height="50" class="mb-1 rounded">
-    <input type="file" class="form-control" id="editImage" name="image">
-   </div>
-    </form>
+   <div class="mb-3">
+   <label class="form-label"> Email <span class="text-danger">*</span> </label>
+      <input type="email" name="email" class="form-control" id="editEmail" placeholder="Enter your Email">
+       <small id="emailError" class="text-danger"></small>
+ </div>
+
+  
+   <div class="mb-3">
+      <label class="form-label"> Phone <span class="text-danger">*</span> </label>
+        <input type="text" name="phone" id="editPhone" class="form-control" maxlength="11"
+               inputmode="numeric" placeholder="Enter your Phone">
+        <small id="phoneError" class="text-danger"></small>
+    </div>
+
+    <div class="mb-3">
+<label class="form-label">Profile Image</label>
+      <img id="preview" src="" width="50" height="50" class="mb-1 rounded">
+        <input type="file" class="form-control" id="editImage" name="image">
+    </div>
+</form>
+
 
 </div>
-
-         <div class="modal-footer">
+     <div class="modal-footer">
             <button type="button" class="btn btn-danger" data-bs-dismiss="modal"> Close </button>
             <button type="button" class="btn btn-success" id="updateBtn">Update</button>
        </div>
@@ -97,6 +106,28 @@ if(isset($_SESSION['success'])) {
 </div>
 </div>
  </div>
+
+ 
+ <div class="modal fade" id="deleteModal">
+  <div class="modal-dialog">
+ <div class="modal-content">
+           <div class="modal-header">
+              <h5 class="modal-title text-danger">Delete Student</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+           </div>
+
+            <div class="modal-body">
+              <input type="hidden" id="deleteId">
+                <p class="mb-0">Are you sure you want to delete this student?</p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+ </div>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -112,10 +143,23 @@ fetch("table.php")
 }
 loadStudents();
 
+let Timer;
+
+function showMessage(text) {
+    document.getElementById("messageBox").innerHTML = "<div class='alert alert-primary  text-center'>" + text + "</div>";
+  clearTimeout(Timer);
+    Timer = setTimeout(function() { document.getElementById("messageBox").innerHTML = ""; }, 3000);
+}
+
 let mode;
   function createStudent() {
          mode = "create";
+
+         document.getElementById("nameError").innerHTML = "";
+document.getElementById("emailError").innerHTML = "";
+document.getElementById("phoneError").innerHTML = "";
             document.getElementById("modalTitle").innerHTML = "Create Student";
+            document.getElementById("updateBtn").innerHTML = "Add";
             document.getElementById("editId").value = "";
             document.getElementById("editName").value = "";
             document.getElementById("editEmail").value = "";
@@ -129,6 +173,7 @@ function editStudent(id) {
     mode = "edit";
 
   document.getElementById("modalTitle").innerHTML = "Edit Student";
+  document.getElementById("updateBtn").innerHTML = "Update";
 let formData = new FormData();
   formData.append("id", id);
    
@@ -153,60 +198,80 @@ let formData = new FormData();
 
 }
 
+
 document.getElementById("updateBtn").addEventListener("click", function() {
-    let id = document.getElementById("editId").value;
-      let name = document.getElementById("editName").value;
-    let email = document.getElementById("editEmail").value;
-        let phone = document.getElementById("editPhone").value;
+        let id = document.getElementById("editId").value;
+        let name = document.getElementById("editName").value;
+        let email = document.getElementById("editEmail").value;
+          let phone = document.getElementById("editPhone").value;
 
-if(name.trim() == "") {
-  alert("Please enter your name.");
- return;}
-
+ let valid = true;
+  if(name.trim() == "") {
+    document.getElementById("nameError").innerHTML = "Name is required.";
+        valid = false; }
+    else {
+        document.getElementById("nameError").innerHTML = "";
+    }
  if(email.trim() == "") {
-    alert("Please enter your email.");
-      return; }
-if(phone.length != 11) {
-     alert("Phone no must be 11 digit.");
-    return; }
+    document.getElementById("emailError").innerHTML = "Email is required.";
+      valid = false; }
+    else {
+        document.getElementById("emailError").innerHTML = ""; }
 
-  let formData = new FormData();
+if(phone.trim() == "") {
+      document.getElementById("phoneError").innerHTML = "Phone is required.";
+        valid = false; }
+    else if(phone.length !=11) {
+        document.getElementById("phoneError").innerHTML = "Phone must be exactly 11 digits.";
+        valid = false;
+    }
+    else {
+        document.getElementById("phoneError").innerHTML = "";
+    }
+
+    if(valid == false) {
+        return;
+    }
+
+    let formData = new FormData();
 let image = document.getElementById("editImage").files[0];
-  if(image != undefined) {
+if(image != undefined) {
         formData.append("image", image); }
-  
-        formData.append("id", id);
-        formData.append("name", name);
-          formData.append("email", email);
-        formData.append("phone", phone);
-let x;
-if(mode == "create") {
-        x = "add_student.php";
-  }
-  if(mode == "edit") {
-         x = "update_student.php";}
 
-fetch(x, {
-      method: "POST",
+     formData.append("id", id);
+       formData.append("name", name);
+   formData.append("email", email);
+      formData.append("phone", phone);
+
+ let x;
+if(mode == "create") {
+        x = "add_student.php";}
+if(mode == "edit") {
+        x = "update_student.php"; }
+
+ fetch(x, {
+        method: "POST",
         body: formData
-    })
-  .then(function(response) {
-      return response.text();
-  })
-  .then(function(data) {
+        })
+.then(function(response) {
+        return response.text();
+})
+.then(function(data) {
+ if(data == "success") {
+    loadStudents();
+bootstrap.Modal.getOrCreateInstance(document.getElementById("editModal")).hide();
 
-if(data == "success") {
-loadStudents();
-if(mode == "create") {
-        alert("Student Added Successfully!"); }
+ if(mode == "create") {
+       showMessage("Student Added Successfully!");
+      }
   else {
-        alert("Student Updated Successfully!");  }
+      showMessage("Student Updated Successfully!"); }
 }
-else {
-    alert("Operation Failed!");
-}
-});
 
+else {
+      alert("Operation Failed!");
+        }
+    });
 });
 
 document.getElementById("editImage").addEventListener("change", function() {
@@ -217,31 +282,35 @@ if(img != undefined) {
 });
 
 function deleteStudent(id) {
- 
-let del = confirm("Are you sure you want to delete this student?");
-if(del == true)  {
+        document.getElementById("deleteId").value = id;
+  bootstrap.Modal.getOrCreateInstance(document.getElementById("deleteModal")).show();
+}
 
-    let formData = new FormData();
-formData.append("id", id);
-  fetch("delete_student.php", {
+document.getElementById("confirmDeleteBtn").addEventListener("click", function() {
+    let id = document.getElementById("deleteId").value;
+
+ let formData = new FormData();
+    formData.append("id", id);
+
+    fetch("delete_student.php", {
         method: "POST",
         body: formData
     })
- .then(function(response) {
+.then(function(response) {
         return response.text();
     })
- .then(function(data) {
+.then(function(data) {
 
- if(data == "success") {
-     alert("Student Deleted Successfully!");
-         loadStudents();
+if(data == "success") {
+  loadStudents();
+   bootstrap.Modal.getOrCreateInstance(document.getElementById("deleteModal")).hide();
+    showMessage("Student Deleted Successfully!");
         }
         else {
             alert("Delete Failed!");
         }
- });
-}
-}
+    });
+});
 
 setTimeout(function() {
 let message;

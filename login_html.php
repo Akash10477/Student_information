@@ -26,14 +26,16 @@ if(isset($error)){
  <div class="card-body">
    <form action="login.php" method="POST" id="myform">
 
-    <div class="mb-3">
-     <label class="form-label">Email</label>
-      <input type="email" name="email" class="form-control" id="email">
-     </div>
-    <div class="mb-3">
-        <label class="form-label">Password</label>
-        <input type="password" name="password" class="form-control" id="password">
-    </div>
+   <div class="mb-3">
+             <label class="form-label">Email<span class="text-danger">*</span></label>
+              <input type="email" name="email" class="form-control" id="email" placeholder= "Enter your Email">
+             <small id="emailError" class="text-danger" style="font-size: 0.9rem;"></small>
+            </div>
+     <div class="mb-3">
+               <label class="form-label">Password <span class="text-danger">*</span></span></label>
+                <input type="password" name="password" class="form-control" id="password" placeholder= "Enter your Password">
+            <small id="passwordError" class="text-danger" style="font-size: 0.9rem;"></small>
+            </div>
      <button type="submit" name="submit" class="btn btn-success w-25 d-block mx-auto py-2">
     Login
 </button>
@@ -51,14 +53,22 @@ if(isset($error)){
         email = document.getElementById("email").value;
         password = document.getElementById("password").value;
 
-        if(email ==""){
-            alert("Enter your email");
-            event.preventDefault();
-        }
-        else if(password == ""){
-            alert("Enter your password");
-            event.preventDefault();
-        }
+        if(email.trim() == "") {
+  document.getElementById("emailError").innerHTML = "Email is required.";
+event.preventDefault();
+  }
+else {
+
+   document.getElementById("emailError").innerHTML = "";
+ }
+  if(password.trim() == "") {
+  document.getElementById("passwordError").innerHTML = "Password is required.";
+event.preventDefault();
+}
+    else {
+
+ document.getElementById("passwordError").innerHTML = "";
+ }
     }
 
     );

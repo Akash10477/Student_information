@@ -18,7 +18,7 @@ if(isset($_POST['submit'])){
      echo "All fields are required!";   
        }
        elseif(strlen($password) < 6){
-    $error = "Password must be at least 6 characters!";
+    $errorpass = "Password must be at least 6 characters!";
 }
       else{
 
@@ -38,4 +38,3 @@ if(isset($_POST['submit'])){
          }
 include 'register_html.php';
 ?>
-
